@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111524">
+  <title>BEACONKEEPER — Relight the Far Reaches</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="console">
+    <header class="topbar">
+      <div class="identity">
+        <div class="insignia" aria-hidden="true"><span></span></div>
+        <div><h1>BEACONKEEPER</h1><p>Relight the Far Reaches</p></div>
+      </div>
+      <dl class="instruments" aria-label="Flight instruments">
+        <div class="instrument"><dt>FUEL</dt><dd id="fuel">100<span>%</span></dd><i id="fuel-meter"></i></div>
+        <div class="instrument"><dt>HULL</dt><dd id="hull">100<span>%</span></dd><i id="hull-meter"></i></div>
+        <div class="instrument"><dt>CARGO</dt><dd id="cargo">0<span> CR</span></dd></div>
+        <div class="instrument"><dt>SURVEY</dt><dd id="survey">0<span>%</span></dd></div>
+        <div class="instrument clock"><dt>CLOCK</dt><dd id="clock">8:00</dd></div>
+      </dl>
+    </header>
+
+    <section class="dashboard">
+      <section class="map" aria-label="Lantern system star map">
+        <canvas id="chart" width="916" height="567" aria-label="Star map. Click to plot a course."></canvas>
+        <div class="map-heading">
+          <p class="eyebrow"><span class="signal"></span> NAVIGATION CHART</p>
+          <h2>Lantern System</h2>
+        </div>
+        <div id="weather" class="weather">◆ SOLAR ACTIVITY NOMINAL</div>
+        <div id="banner" class="banner" hidden>
+          <span class="banner-mark" aria-hidden="true">✦</span>
+          <div><strong id="banner-title"></strong><span id="banner-detail"></span></div>
+        </div>
+        <div class="map-legend" aria-label="Map key">
+          <span><i class="legend-lit"></i> Lit beacon</span>
+          <span><i class="legend-dark"></i> Dark beacon</span>
+          <span><i class="legend-belt"></i> Asteroid belt</span>
+          <span><i class="legend-gravity"></i> Gravity well</span>
+        </div>
+        <div id="overlay" class="overlay" hidden>
+          <section class="dialog" aria-labelledby="result-title">
+            <p class="eyebrow" id="result-kicker"></p>
+            <h2 id="result-title"></h2>
+            <p id="result-detail"></p>
+            <dl id="result-stats" class="result-stats"></dl>
+            <div class="dialog-actions">
+              <button id="primary" type="button"></button>
+              <button id="secondary" type="button" hidden></button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <aside class="sidebar" aria-label="Findings and navigation">
+        <header class="log-heading">
+          <p class="eyebrow">SS LUMEN <span> / </span> EXPEDITION RECORD</p>
+          <h2>Findings Log</h2>
+          <div class="tracker"><div id="beacons" class="beacons"></div><span id="lit-status">0 / 7 LIT</span></div>
+        </header>
+        <ol id="findings" class="findings" tabindex="0" aria-label="Survey discoveries"></ol>
+        <section class="route" aria-label="Current route">
+          <p id="route-label" class="eyebrow">FLIGHT PLAN</p>
+          <div class="route-title"><strong id="route-name">Plot a course</strong><span id="route-fuel"></span></div>
+          <p id="route-detail">Click a world to mark a route. Fly there, scan it, then dock to relight its beacon.</p>
+        </section>
+        <div class="bank"><span><i aria-hidden="true">◇</i> CRYSTAL BANKED</span><strong id="banked">0</strong></div>
+      </aside>
+    </section>
+
+    <footer class="controls" aria-label="Controls">
+      <div class="flight-controls">
+        <span><kbd>WASD</kbd> <kbd>↑↓←→</kbd> Thrust</span>
+        <span><kbd>SHIFT</kbd> Brake</span>
+        <span><kbd>SPACE</kbd> Scan</span>
+        <span><kbd>E</kbd> Dock</span>
+        <span class="mouse-hint"><kbd>CLICK</kbd> Set route</span>
+      </div>
+      <div class="options">
+        <button id="pause" type="button" title="Pause"><kbd>P</kbd> Pause</button>
+        <button id="restart" type="button" title="Restart"><kbd>R</kbd> Restart</button>
+        <button id="mute" type="button" title="Mute audio" aria-pressed="false"><kbd>M</kbd> <span>Sound on</span></button>
+      </div>
+    </footer>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
